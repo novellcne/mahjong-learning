@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>From Symbols to Social Play — Prototype V0.8.1</title>
+  <title>From Symbols to Social Play — V1.0.0 Final Release</title>
   <style>
     :root{
       --gt-navy:#003057;
@@ -1920,7 +1920,7 @@
 <div class="onb-app" id="v06Onboarding">
   <div class="onb-topbar">
     <div class="onb-brand">From Symbols to Social Play</div>
-    <div class="onb-version">Prototype V0.8.1 · Start</div>
+    <div class="onb-version">V1.0.0 Final Release · Start</div>
   </div>
 
   <section id="v06HookScreen" class="onb-screen">
@@ -1982,11 +1982,11 @@
       </div>
       <div class="onb-benefit">
         <div class="onb-benefit-icon">⏱</div>
-        <div class="onb-benefit-title">5–10 Minutes</div>
+        <div class="onb-benefit-title">Flexible Sessions</div>
       </div>
       <div class="onb-benefit">
         <div class="onb-benefit-icon">4</div>
-        <div class="onb-benefit-title">4 Short Steps</div>
+        <div class="onb-benefit-title">5 Learning Modules</div>
       </div>
       <div class="onb-benefit">
         <div class="onb-benefit-icon">↻</div>
@@ -1998,12 +1998,12 @@
       <div class="onb-trust-icon">🛡</div>
       <div>
         <strong>Local &amp; private.</strong>
-        Your activity stays on this device. No cloud upload, no account, and no network connection required.
-        <span class="onb-trust-cn">本地运行；学习活动仅保留在当前设备，无需账号，也不会上传云端。</span>
+        No account is required for the learning activities. Completion is stored in this browser when available; unfinished activities may need to be repeated. The optional external survey requires internet access and is separate from learning progress.
+        <span class="onb-trust-cn">学习无需账号；未完成的练习可能需要重新进行。自愿问卷为外部链接。</span>
       </div>
     </div>
 
-    <div class="onb-path-intro"><strong>Four simple things. One step at a time.</strong></div>
+    <p class="onb-note" style="margin:12px 0">Use a desktop or laptop browser for the full experience. There is no time limit. You can take breaks; keep this tab open to retain unfinished activities.</p><div class="onb-path-intro"><strong>Four foundation steps, then a guided game replay.</strong></div>
 
     <div class="onb-path">
       <div class="onb-path-step">
@@ -2074,7 +2074,7 @@
         <p class="subtitle">An Interactive Mahjong Learning Experience for International Beginners</p>
         <div class="cn-subtitle">从符号到社交牌桌：面向国际初学者的互动麻将学习体验</div>
       </div>
-      <div class="version">Prototype V0.8.1 · HTML5</div><button id="restartLearning" class="secondary" type="button">Restart Learning / 重新开始</button>
+      <div class="version">V1.0.0 Final Release · HTML5</div><button id="restartLearning" class="secondary" type="button">Restart Learning / 重新开始</button>
     </div>
     <div class="intro-grid">
       <div class="intro-copy">
@@ -2100,7 +2100,7 @@
   <section class="prog-wrap" id="globalProgress" aria-label="Learning progress">
     <div class="prog-head">
       <div class="prog-title">Your Progress / 学习进度</div>
-      <div class="prog-help">Complete the core checkpoints inside each step. You may still review any activity.</div>
+      <div class="prog-help">Complete the foundation checkpoints, then unlock Module 5.</div>
     </div>
     <div class="prog-row">
       <div class="prog-item current" data-prog-stage="1">
@@ -2125,9 +2125,9 @@
     <button class="step" data-target="challenge"><div class="k">Module 4 / 模块 4</div><div class="t">Quick Challenge</div><div class="s">Reduced support / 减少提示</div></button>
   </nav>
 
-  <section id="capstoneEntry" style="margin:12px 0 18px;padding:16px;border:1px solid #B3A369;border-left:5px solid #B3A369;background:#fffdf7;display:flex;align-items:center;justify-content:space-between;gap:18px">
+  <div id="journeyProgress82" style="margin:0 0 12px;padding:12px 14px;background:#fff;border:1px solid #d6dbe2" aria-live="polite"><strong id="journeyCount82" style="color:#003057">0 of 5 modules completed</strong><progress id="journeyBar82" max="5" value="0" style="width:100%;height:12px;accent-color:#003057"></progress><div style="font-size:12px;color:#667085">Completion tracks activities, not mastery. <a href="learning-summary.html#quick-reference" target="_blank" rel="noopener noreferrer" style="color:#003057">Quick tile &amp; rule reference ↗</a></div></div><section id="capstoneEntry" style="margin:12px 0 18px;padding:16px;border:1px solid #B3A369;border-left:5px solid #B3A369;background:#fffdf7;display:flex;align-items:center;justify-content:space-between;gap:18px">
   <div><strong style="color:#003057">Module 5 · Watch the Game / 看懂牌局</strong><div id="capstoneStatus" style="font-size:13px;color:#667085">🔒 Complete all four foundation modules to unlock.</div></div>
-  <button id="capstoneOpen" class="primary" disabled style="white-space:nowrap">🔒 Locked / 未解锁</button></section>
+  <button id="capstoneOpen" class="primary" disabled style="white-space:nowrap">🔒 Locked / 未解锁</button></section><p id="summaryEntry82" hidden><a class="secondary" href="learning-summary.html" style="display:inline-block;text-decoration:none">Learning Journey Summary →</a></p>
   <main>
     <!-- MODULE 1 -->
     <section id="learn" class="panel active">
@@ -3498,7 +3498,9 @@
   const nextScenario=document.getElementById('nextScenario');
   const scenarioCompletionLine=document.getElementById('scenarioCompletionLine');
 
+  let decisionMisses82=0;
   function renderScenario(){
+    decisionMisses82=0;
     const s=decisionScenarios[decisionScenarioIndex];
     scenarioNum.textContent=decisionScenarioIndex+1;
     scenarioNumCn.textContent=decisionScenarioIndex+1;
@@ -3534,8 +3536,9 @@
     const s=decisionScenarios[decisionScenarioIndex];
     const ok=b.dataset.answer===s.correct;
     decisionFeedback.className='feedback '+(ok?'good':'bad');
-    decisionFeedback.innerHTML=(ok?s.feedback:s.wrong)+
-      `<span class="zhfb">${ok?s.feedbackCn:s.wrongCn}</span>`;
+    if(!ok)decisionMisses82++;
+    decisionFeedback.innerHTML=(ok?s.feedback:decisionMisses82>=2?s.wrong+'<br><strong>Rule:</strong> '+s.feedback.replace(/^Correct\.\s*/, ''):s.wrong)+
+      `<span class="zhfb">${ok?s.feedbackCn:decisionMisses82>=2?s.wrongCn+' '+s.feedbackCn.replace(/^正确。/, ''):s.wrongCn}</span>`;
 
     if(ok && !decisionScenarioSolved){
       decisionScenarioSolved=true;
@@ -4505,7 +4508,7 @@
 
   function setupOrientationDensity(){
     const o=document.getElementById('v06Orientation'); if(!o) return;
-    wrapOrientation([o.querySelector('.onb-benefits')],'Quick facts / 快速了解','No Chinese required · 5–10 minutes · 4 short steps · your pace');
+    wrapOrientation([o.querySelector('.onb-benefits')],'Quick facts / 快速了解','No Chinese required · 5 modules · flexible sessions · your pace');
     wrapOrientation([o.querySelector('.onb-trust')],'Privacy & local use / 隐私与本地运行','Open only if you want the technical details');
     wrapOrientation([o.querySelector('.onb-path-intro'),o.querySelector('.onb-path')],'See the 4-step path / 查看四步学习路径','Expand when you want to preview the whole route');
   }
@@ -4758,22 +4761,23 @@ document.querySelectorAll('.feedback,.turn-feedback').forEach(el=>{
 
 <script>
 (()=>{
- const key='mahjongFoundationCompleteV080';
+ const key='mahjongFoundationCompleteV080'; const replayKey='mahjongReplayCompleteV082'; const replayDone=()=>{if(location.hash==='#journey-complete')return true;try{return localStorage.getItem(replayKey)==='true'}catch(e){return false}};
  const localFile=location.protocol==='file:';
  const get=()=>{try{return localStorage.getItem(key)==='true'}catch(e){return false}};
  const save=()=>{try{localStorage.setItem(key,'true');return get()}catch(e){return false}};
  const complete=()=>progressState.completed.every(Boolean);
  const open=()=>{if(complete()){const saved=save();location.href='watch-the-game.html'+(localFile||!saved?'#foundation-complete':'')}};
- function restart(){try{localStorage.removeItem(key)}catch(e){}const url=new URL('index.html',location.href);url.searchParams.set('new',Date.now().toString());location.replace(url.href);}
- function sync(){const done=complete();if(done)save();const btn=document.getElementById('capstoneOpen');btn.disabled=!done;btn.style.opacity=done?'1':'.55';btn.textContent=done?'Watch the Game / 观察牌局 →':'🔒 Locked / 未解锁';document.getElementById('capstoneStatus').textContent=done?'✓ Foundation complete — 14-event teaching replay. / 基础完成，观战已解锁。':`🔒 ${progressState.completed.filter(Boolean).length}/4 foundation modules completed. / 请先完成四个基础模块。`;}
+ function restart(){try{localStorage.removeItem(key);localStorage.removeItem(replayKey)}catch(e){}const url=new URL('index.html',location.href);url.searchParams.set('new',Date.now().toString());location.replace(url.href);}
+ function sync(){const done=complete();if(done)save();const count=progressState.completed.filter(Boolean).length;const replay=done&&replayDone();const total=count+(replay?1:0);document.getElementById("journeyCount82").textContent=`${total} of 5 modules completed`;document.getElementById("journeyBar82").value=total;document.getElementById("summaryEntry82").hidden=!replay;if(replay)document.querySelector("#summaryEntry82 a").href="learning-summary.html"+(localFile||location.hash==="#journey-complete"?"#journey-complete":"");const btn=document.getElementById('capstoneOpen');btn.disabled=!done;btn.style.opacity=done?'1':'.55';btn.textContent=done?'Watch the Game / 观察牌局 →':'🔒 Locked / 未解锁';document.getElementById('capstoneStatus').textContent=done?'✓ Foundation complete — 14-event teaching replay. / 基础完成，观战已解锁。':`🔒 ${progressState.completed.filter(Boolean).length}/4 foundation modules completed. / 请先完成四个基础模块。`;}
  function review(){progressState.completed.fill(true);foundationCelebrationPlayed=true;renderProgress();document.getElementById('welcomeBack081').remove();document.getElementById('v06Onboarding').style.display='none';document.getElementById('v06MainExperience').style.display='block';document.getElementById('stageComplete4').classList.add('show');sync();window.scrollTo(0,0)}
  const fresh=new URLSearchParams(location.search).has('new');
- if(fresh){try{localStorage.removeItem(key)}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}}
- if(!fresh&&(get()||location.hash==='#foundation-complete')){
-   const w=document.createElement('section');w.id='welcomeBack081';w.className='onb-app';w.innerHTML=`<div class="onb-topbar"><strong>From Symbols to Social Play</strong><span class="onb-version">Prototype V0.8.1 · Welcome Back</span></div><div class="onb-panel onb-hero" style="max-width:780px;margin:40px auto"><div class="onb-eyebrow">Learning journey / 学习旅程</div><h1 class="onb-title">Welcome Back!</h1><p>You previously completed the foundation path. / 你之前已完成基础学习。</p><div style="display:grid;gap:12px;margin-top:24px"><button class="primary" id="welcomeRestart" style="text-align:left;padding:18px">↻ Start a New Learning Journey<br><small>重新开始：清除进度，从第一步学习。</small></button><button class="secondary" id="welcomeReview" style="text-align:left;padding:18px">Review Foundation Modules<br><small>复习基础模块，保留解锁状态。</small></button><button class="secondary" id="welcomeWatch" style="text-align:left;padding:18px;border-color:#B3A369;background:#fffdf7">Watch the Game →<br><small>进入已解锁的观战模块。</small></button></div></div>`;
+ if(fresh){try{localStorage.removeItem(key);localStorage.removeItem(replayKey)}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}}
+ if(!fresh&&(get()||location.hash==='#foundation-complete'||location.hash==='#journey-complete')){
+   const w=document.createElement('section');w.id='welcomeBack081';w.className='onb-app';w.innerHTML=`<div class="onb-topbar"><strong>From Symbols to Social Play</strong><span class="onb-version">V1.0.0 Final Release · Welcome Back</span></div><div class="onb-panel onb-hero" style="max-width:780px;margin:40px auto"><div class="onb-eyebrow">Learning journey / 学习旅程</div><h1 class="onb-title">Welcome Back!</h1><p>You previously completed the foundation path. / 你之前已完成基础学习。</p><div style="display:grid;gap:12px;margin-top:24px"><button class="primary" id="welcomeRestart" style="text-align:left;padding:18px">↻ Start a New Learning Journey<br><small>重新开始：清除进度，从第一步学习。</small></button><button class="secondary" id="welcomeReview" style="text-align:left;padding:18px">Review Foundation Modules<br><small>复习基础模块，保留解锁状态。</small></button><button class="secondary" id="welcomeWatch" style="text-align:left;padding:18px;border-color:#B3A369;background:#fffdf7">Watch the Game →<br><small>进入已解锁的观战模块。</small></button></div></div>`;
    document.getElementById('v06Onboarding').style.display='none';document.body.prepend(w);
    document.getElementById('welcomeRestart').onclick=restart;
    document.getElementById('welcomeReview').onclick=review;
+   const completedLine=document.createElement('p');completedLine.style.cssText='font-size:14px;color:#465466;font-weight:800';completedLine.textContent=replayDone()?'5 of 5 modules completed · review any module':'4 of 5 modules completed · Watch the Game is unlocked';w.querySelector('.onb-title').after(completedLine);if(replayDone()){const link=document.createElement('a');link.className='secondary';link.style.cssText='display:block;text-decoration:none;padding:18px;margin-top:12px';link.href='learning-summary.html'+(localFile||location.hash==='#journey-complete'?'#journey-complete':'');link.textContent='Learning Journey Summary →';w.querySelector('.onb-hero').append(link)}
    document.getElementById('welcomeWatch').onclick=()=>{const saved=save();location.href='watch-the-game.html'+(localFile||!saved?'#foundation-complete':'')};
  }
  document.getElementById('restartLearning').onclick=()=>{if(confirm('Start over and clear learning progress? / 清除进度并重新学习？'))restart()};
